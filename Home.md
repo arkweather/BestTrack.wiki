@@ -18,10 +18,27 @@ installed and available for use by your distribution.
 ### Installation
 The easiest way to install Best Track is from the Python Package Index via pip:
 
-`pip install besttrack`
+    pip install besttrack
 
-Alternatively, you can download the source code from git.  Navigate via terminal to the top level of the BestTrack directory and run the command:
+Alternatively, you can download the source code from GitHub.  Navigate via terminal to the top level of the BestTrack directory and run the command:
 
-`python setup.py install`
+    python setup.py install
 
 Ensure you have all required third-party libraries installed prior to first use.
+
+###Usage
+Best Track can be run as a stand-alone script or imported into an existing Python project.  Detailed information on the stand-alone script can be found in the wiki section Running Best Track.  Information about using Best Track in your Python project is presented in the wiki section Best Track API.
+
+###License
+Copyright (c) 2016, David Harrison. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Shapefiles distributed as part of the software are provided by NOAA/National Weather Service and are available for free online at [http://www.nws.noaa.gov/geodata/](http://www.nws.noaa.gov/geodata/).
