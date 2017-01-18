@@ -235,3 +235,19 @@ If the `-ts` flag is used at runtime or in the CONFIG file, Best Track will outp
 
         File Name:   YYYYMMDD_HHmmss_cells.data
         Attributes:  See ..._cells.data in Single File Method
+
+### Reading the Ouput
+All Best Track output files are encoded using the json Python library.  This makes the files easy to read by both humans and Python scripts.  In order to read in data from a file, simply do the following (in Python):
+
+        import json
+        
+        filepath = 'tracks/20130520_20130521_cells.data'
+        f = open(filepath)
+        cells = json.load(f)
+        f.close()
+        
+This will create a dictionary of storm cells with the same structure specified in the file (see OUTPUT).  Note that all keys in the dictionary will be represented as strings.  Access the individual attributes like:
+
+        speed = cell['0']['speed']
+        
+This will work for tracks as well.  Note: the .meta file is not json encoded, but can be easily parsed with a standard file reader if necessary.
