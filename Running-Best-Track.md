@@ -136,3 +136,103 @@ Best Track is able to read in and process 3 different file formats: segmotion, p
         files to maintain backwards compatability with the original MATLAB code.
         
 Note that the naming conventions for each file type MUST be followed for Best Track to natively read in the data!
+
+**Big Data Mode:**
+
+After reading in all files in the input directory in the specified time range, if there are more storm cells than the specified threshold (default 50000), Best Track will run in "Big Data Mode".  In this mode, each day will be processed individually and output files (See Output) will be created for each valid date within the specified time range.  This is intended to decrease total runtime on very large datasets, but will not necessarily reduce the memory usage of the script.  CAUTION: Reading in a significant number of files or files with a significant number of storm cells may result in poor performance and/or out of memory errors.
+
+### Output
+**Single File Method:**
+
+If the -ts flag is not set at runtime or in the CONFIG file, Best Track will default to single file output.  Contrary to the name, this will create a total of 3 files in the output directory: ..._cells.data, ..._tracks.data, and ...meta.  Here we will describe the contents of each file:
+
+        File Name:   YYYYMMDD_YYYYMMDD_cells.data
+        Attributes:  cellID               Unique identifier for the cell
+                     age                  Age of the cell in seconds
+                     lat                  Centroid latitude
+                     lon                  Centroid longitude
+                     latr                 Latitude radius
+                     lonr                 Longitude radius
+                     motion_east          Eastward speed in m/s
+                     motion_south         Southward speed in m/s
+                     orientation          Object orientation in degrees
+                     speed                Cell speed in m/s
+                     start_time           Start time of associated track
+                     time                 Cell valid time
+                     track                Associated storm track
+        Structure:
+                     {
+                     cellID:{
+                     age:,
+                     lat:,
+                     latr:,
+                     lon:,
+                     lonr:,
+                     motion_east:,
+                     motion_south:,
+                     orientation:,
+                     speed:,
+                     start_time:,
+                     time:,
+                     track: }
+                     ...
+                     }
+                                
+                *        *        *        *        *        *
+                                
+        File Name:   YYYYMMDD_YYYYMMDD_tracks.data
+        Attributes:  trackID          Unique identifier for the track
+                     cells            Array of cell IDs associated with the track
+                     lat0             Starting lat of the track
+                     latf             Ending lat of the track
+                     lon0             Starting lon of the track
+                     lonf             Ending lon of the track
+                     t0               Starting time of the track
+                     tend             Ending time of the track
+                     u                Mean zonal velocity in m/s
+                     v                Mean meridonal velocity in m/s
+                                
+        Structure:
+                     {
+                     trackID:{
+                     cells:[cellIDs],
+                     lat0:,
+                     latf:,
+                     lon0:,
+                     lonf:,
+                     t0:,
+                     tend:,
+                     u:,
+                     v: }
+                     ...
+                     }
+                                
+                *        *        *        *        *        *
+                                
+        File Name:   YYYYMMDD_YYYYMMDD.meta
+        Attributes:  Start Time
+                     End Time
+                     File Type
+                     Buffer Distance
+                     Buffer Time
+                     Join Distance
+                     Join Time
+                     Min Cells
+                     Min Iterations
+                     Breakup Iterations
+                     Number of Cells      Total number of cells processed
+                     Completed            Local time the script completed
+                                
+The file name YYYYMMDD_YYYYMMDD... uses the start time and end time for which the script was run.  CAUTION: If Best Track is run for multiple time ranges within the same day, the output files will have the same name and will overwrite the existing files.
+
+**Big Data Method:**
+
+If the -ts flag is not used and Best Track is run in "Big Data Mode" (see Input), a YYYYMMDD_cells.data, YYYMMDD_tracks.data, and YYYYMMDD.meta file will be produced for each day in the specified time frame for which data exists.  These files will have the same structure as their "normal mode" single file method counterparts (see above).
+
+**Time Step Method:**
+
+If the -ts flag is used at runtime or in the CONFIG file, Best Track will output one file for every time step in the date range.  For instance, running Best Track for 1 hour on a dataset with 2 minute time steps will produce 30 files plus a .meta file.  This is useful if you want to be able to load a subset of processed data later, but can produce a large quantity of files and will require more post-processing by the user later on.  Each file is equivalent to the 
+..._cells.data file described for the previous method, but only cells valid at that time step will be included.  No ..._tracks.data file is made using this method.
+
+        File Name:   YYYYMMDD_HHmmss_cells.data
+        Attributes:  See ..._cells.data in Single File Method
