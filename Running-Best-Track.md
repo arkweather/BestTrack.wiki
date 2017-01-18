@@ -100,3 +100,39 @@ This would load all .xml files from `/cref/.../scale_0` that fall between 2013-0
 The default values for Best Track are located in `besttrack.config` in the bin directory of your python distribution.  You can modify these values to meet your needs without having to type in the arguments at runtime.  Note that any arguments specified at runtime will bypass the default arguments for that run.
 
 Ensure that the `besttrack.config` file is located in the same directory as the besttrack script and that the structure of the file (blank lines, etc) remains unchanged.
+
+### Input
+Best Track is able to read in and process 3 different file formats: segmotion, probsevere, and ryan.  Following is a description of each file type and its attributes:
+
+        Type:               segmotion
+        Extension:          .xml
+        Naming Convention:  YYYYMMDD-HHmmss.xml        
+        
+        Segmotion files are the output .xml files from w2segmotionll.  Cells are
+        determined by a specified variable (cref, azshear, etc) and their lat,
+        lon, lat radius, lon radius, orientation, and track (row name) are stored.
+        Best Track is able to read in segmotion files regardless of what 
+        variable is used to determine the cells as long as the aforementioned 
+        attributes are available.
+        
+        Type:               probsevere
+        Extension:          .ascii
+        Naming Convention:  SSEC_AWIPS_PROBSEVERE_YYYYMMDD_HHmmss.ascii
+        
+        Probsevere files contain lat, lon, and track (row name) attributes for 
+        probsevere objects (cells) in an .ascii file.  Best Track uses the provided
+        lat and lon coordinates to calculate the object's centroid (used for the 
+        output lat, lon) and the lat radius and lon radius.  Cell orientation is 
+        output as NaN for probsevere objects.
+        
+        Type:               ryan
+        Extension:          .data
+        Naming Convention:  YYYY-MM-DD-HHmmss_...
+        
+        Ryan files are processed segmotion files used in the original Best Track
+        MATLAB code produced by Ryan Lagerquist.  These files contain 32 lines
+        of metadata followed by cell attributes, lon, x, lat, y repeating every
+        5 lines for each cell.  Best Track continues to support ryan processed
+        files to maintain backwards compatability with the original MATLAB code.
+        
+Note that the naming conventions for each file type MUST be followed for Best Track to natively read in the data!
