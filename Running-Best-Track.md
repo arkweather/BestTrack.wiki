@@ -69,11 +69,11 @@ The output should match the directory of your python distribution.
                                                 
         -m    --map                (No arguments) Flag to plot the data on a map.  This 
                                    will open a graphic in Python where you can manipulate 
-                                   the display and save manually.  Note: this requires user 
-                                   interaction!
+                                   the display and save manually.  Note: this requires 
+                                   user interaction!
                                                 
-        start_time                 A required parameter to specify the beginning of the time
-                                   range.  Format must be one of the following:
+        start_time                 A required parameter to specify the beginning of the 
+                                   time range.  Format must be one of the following:
                                         * YYYY-MM-DD-HHmmss
                                         * YYYY-MM-DD
                                         * YYYY-MM
