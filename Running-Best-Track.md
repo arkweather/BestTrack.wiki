@@ -13,59 +13,63 @@ The output should match the directory of your python distribution.
 
 ### Usage
 
-    besttrack [-h] [-i] [-s] [-t] [-bd] [-bt] [-jt] [-jd] [-mc] [-mi] [-bi] [-bg] [-o] [-ts] [-m]
-              start_time end_time
+    besttrack [-h] [-i] [-s] [-t] [-bd] [-bt] [-jt] [-jd] [-mc] [-mi] [-bi] [-bg] 
+              [-o] [-ts] [-m] start_time end_time
                      
         -h    --help               Show the help message and exit.
         
         -i    --input_dir          Specify the directory where the files are stored.
         
-        -s    --dir_suffix         Specify the lowest level subdirectory where the files 
-                                   are stored.  This is useful if files are spread out
-                                   in a hierarchy.  e.g. Use 'scale_0' to get all files
-                                   in the hierarchy cref/01/scale_0/, cref/02/scale_0/, etc.
+        -s    --dir_suffix         Specify the lowest level subdirectory where the 
+                                   files are stored.  This is useful if files are 
+                                   spread out in a hierarchy.  e.g. Use 'scale_0' 
+                                   to get all files in the hierarchy cref/01/scale_0/, 
+                                   cref/02/scale_0/, etc.
         
         -t    --type               The type of the input data: segmotion (.xml),
-                                   probsevere (.ascii), or ryan (.data).  See INPUT for 
-                                   more details.
+                                   probsevere (.ascii), or ryan (.data).  See INPUT 
+                                   for more details.
                                                 
-        -bd   --buffer_dist        The distance threshold to use when associating cells with
-                                   a Theil-Sen trajectory (km)
+        -bd   --buffer_dist        The distance threshold to use when associating 
+                                   cells with a Theil-Sen trajectory (km).
                                                 
-        -bt   --buffer_time        The time threshold to use when associating cells with
-                                   a Theil-Sen trajectory (minutes)
+        -bt   --buffer_time        The time threshold to use when associating cells 
+                                   with a Theil-Sen trajectory (minutes).
                                                 
         -jt   --join_time          The time threshold to use when joining two tracks
-                                   (minutes)
+                                   (minutes).
                                                 
-        -jd   --join_dist          The distance threshold to use when joining two tracks
-                                   (km)
+        -jd   --join_dist          The distance threshold to use when joining two 
+                                   tracks (km).
                                                 
-        -mc   --min_cells          The minimum number of cells required in a single track
+        -mc   --min_cells          The minimum number of cells required in a single 
+                                   track.
         
-        -mi   --main_iters         The number of main iterations the code will run.  More
-                                   iterations may increase the likelihood of convergence, 
-                                   but will also increase runtime.
+        -mi   --main_iters         The number of main iterations the code will run.  
+                                   More iterations may increase the likelihood of 
+                                   convergence, but will also increase runtime.
                                                 
-        -bi   --breakup_iters      The number of breakup iterations the code will run in a
-                                   single main iteration.  More iterations may increase the
-                                   likelihood of convergence, but will also increase runtime.
+        -bi   --breakup_iters      The number of breakup iterations the code will run 
+                                   in a single main iteration.  More iterations may 
+                                   increase the likelihood of convergence, but will 
+                                   also increase runtime.
 
-       	-bg   --big_thresh         The number of storm cells used as a threshold to determine
-                                   whether to run the code in "big data mode" (see below)
+       	-bg   --big_thresh         The number of storm cells used as a threshold to 
+                                   determine whether to run the code in "big data mode" 
+                                   (see below).
 
         -o    --out_dir            Specify where the output files will be saved.
         
-        -ts   --time_step          (No arguments) Flag to specify if output files will be 
-                                   broken up by time step.  If used, a file will be created
-                                   for every time stamp in the data (this can get very large
-                                   if used for more than just a day or two at a time).
-                                   Default is to create one file for the entire dataset.
-                                   See OUTPUT for details.
+        -ts   --time_step          (No arguments) Flag to specify if output files will 
+                                   be broken up by time step.  If used, a file will be 
+                                   created for every time stamp in the data (this can 
+                                   become very large if used for more than just a day or 
+                                   two at a time). Default is to create one file for the 
+                                   entire dataset. See OUTPUT for details.
                                                 
-        -m    --map                (No arguments) Flag to plot the data on a map.  This will
-                                   open a graphic in Python where you can manipulate the 
-                                   display and save manually.  Note: this requires user 
+        -m    --map                (No arguments) Flag to plot the data on a map.  This 
+                                   will open a graphic in Python where you can manipulate 
+                                   the display and save manually.  Note: this requires user 
                                    interaction!
                                                 
         start_time                 A required parameter to specify the beginning of the time
