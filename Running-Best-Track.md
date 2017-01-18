@@ -1,7 +1,7 @@
 # Running Best Track
 
 ### Installation
-After following the installation instructions provided [here](https://github.com/arkweather/BestTrack/wiki/Running-Best-Track/wiki), you will have two new files in the bin directory of your python distribution:  `besttrack` and `besttrack.config`.  These files allow you to run Best Track as a stand-alone script directly from terminal.  To ensure the program was installed correctly, run
+After following the installation instructions provided [here](https://github.com/arkweather/BestTrack/wiki), you will have two new files in the bin directory of your python distribution:  `besttrack` and `besttrack.config`.  These files allow you to run Best Track as a stand-alone script directly from terminal.  To ensure the program was installed correctly, run
 
     bash$ besttrack
 
