@@ -95,3 +95,8 @@ Example:
     $ besttrack 2013-05-20 2013-05-21 -i /cref -s scale_0 -t segmotion -m
         
 This would load all .xml files from `/cref/.../scale_0` that fall between 2013-05-20-000000 and 2013-05-21-000000.  After processing the data, it would then plot the results and await user input.  Note: the plot must be closed for the process to produce the output files.
+
+### Configuration
+The default values for Best_track are located in besttrack.config in the bin directory of your python distribution.  You can modify these values to meet your needs without having to type in the arguments at runtime.  Note that any arguments specified at runtime will bypass the default arguments for that run.
+
+Ensure that the besttrack.config file is located in the same directory as the besttrack script and that the structure of the file (blank lines, etc) remains unchanged.
