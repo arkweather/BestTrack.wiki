@@ -4,3 +4,61 @@
 BTEngine is the meat of the Best Track code.  This class offers functions to identify clusters, calculate path trajectories, and determine the best tracks from a collection of geotemporal objects.  The primary functions are detailed below.
 
 ### __init__
+    def __init__(self, stormCells, mainIters = 5, breakIters = 3, bufferDist = 10, bufferTime = 11, joinTime = 16, 
+		joinDist = 50, minCells = 3, dates = [0], startTime = None, endTime = None, mapResults = False, 
+		bigData = False, output = False, fType = '', outDir = '', outType = False)
+
+Constructor for the best track engine.  This instantiates all user parameters required for the class methods.
+	
+Parameters:
+
+    stormCells : Dictionary
+        Full dictionary of all stormCells in the dataset
+    mainIters : int
+	Default 5
+	The number of times the whole process is run on the data
+    breakIters : int
+	Default 3
+	The number of times the breakup process is run per main iteration
+    bufferDist : int
+	Default 10 (km) 
+	The distance threshold to use when associated cells with a track
+    bufferTime : int
+	Default 11 (minutes)
+	The time threshold to use when associated cells with a track
+    joinTime : int
+	Default 16 (minutes)
+	The time threshold to use when joining two tracks
+    joinDist : int
+	Default 50 (km)
+	The distance threshold to use when joining two tracks
+    minCells : int
+	Default 3
+	The minimum number of cells required to be in a single track
+    dates : List
+	List containing all dates (datetime objects) to be processed.
+	If not bigData, this can be left at the default value of [0]
+    startTime : datetime
+	datetime object with the start of the processed time range
+	Only required if not in bigData mode
+    endTime : datetime
+	datetime object with the end of the processed time range
+	Only required if not in bigData mode
+    mapResults : Bool
+	Set True to plot the results of the BestTrack calculations.
+	Requires user interaction!
+    bigData : Bool
+	Set True if handling very large datasets.  Recommended if more than
+        50,000 cells are being processed at once.  See Running Best Track for 
+        more info.
+    output : Bool
+	Set True to generate output files as specified in Running Best Track
+    fType : String
+	The type of the input data: segmotion (.xml),
+	probsevere (.ascii), or ryan (.data).  See Running Best Track for 
+	more details
+    outDir : String
+	Filepath where the files will be saved
+    outType : Bool
+	Will produce a file for every timestep if set to True.  See Running
+	Best Track for more info.
