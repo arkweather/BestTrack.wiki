@@ -1,7 +1,7 @@
 # Best Track API
 
 ## btengine
-BTEngine is the meat of the Best Track code.  This class offers functions to identify clusters, calculate path trajectories, and determine the best tracks from a collection of geotemporal objects.  The primary functions are detailed below.
+BTEngine is the meat of the Best Track code.  This class offers functions to calculate path trajectories and determine the best tracks from a collection of geotemporal objects.  The primary functions are detailed below.
 
 ### __init__
     def __init__(self, stormCells, mainIters = 5, breakIters = 3, bufferDist = 10, bufferTime = 11, joinTime = 16, 
@@ -82,6 +82,68 @@ Parameters:
 Example:
 
     from besttrack import btengine
+    
     bt = btengine(stormCells, mainIters, breakIters, bufferDist, bufferTime, joinTime,
 	           joinDist, minCells, dates, startTime, endTime, mapResults, bigData, 
         	   output, fType, outDir, outType)
+
+### calculateBestTrack
+    def calculateBestTrack(self)
+
+Takes a dictionary of storm cells and merges them into a series of optimal track.  The data undergoes 3 processes per iteration.  First cells are broken up into first-guess track groupings.  These tracks are then joined with each other as necessary, and finally any temporal ties between individual cells are resolved.  The process is repeated as many times as specified by the user.
+		
+Returns:
+
+    List
+        List containing the modified stormCells and stormTracks dictionaries
+
+Example:
+
+    bt.calculateBestTrack()
+
+### theil_sen_single
+
+    def theil_sen_single(self, track)
+
+Computes the Theil-Sen fit for a single storm track.  See theil_sen_batch() for more detail.
+
+Parameters:
+
+    track : Dictionary
+        The value of a single track within the storm track dictionary
+
+Returns:
+
+    Dictionary
+        A storm track dict value with updated items for the provided track
+
+Example:
+
+    bt.theil_sen_single(stormTracks[0])
+
+### theil_sen_batch
+
+    def theil_sen_batch(self, stormTracks)
+
+Computes the Theil-Sen fit for each storm track.
+
+Sources: 
+
+http://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mstats.theilslopes.html
+
+https://en.wikipedia.org/wiki/Theil%E2%80%93Sen_estimator
+
+Parameters:
+
+    stormTracks : Dictionary
+        A dictionary of track IDs each containing associated storm cells with Lat, Lon, X, Y, and    
+        datetime params {'ID':{['x', 'y', 'lat', 'lon', 'times', 'track']}}
+
+Returns:
+
+    Dictionary
+        stormTracks modified with new values 'u', 'v', 't0', 'tend', 'x0', 'y0', 'xf', 'yf'
+
+Example:
+
+    bt.theil_sen_batch(stormTracks)
