@@ -134,8 +134,8 @@ https://en.wikipedia.org/wiki/Theil%E2%80%93Sen_estimator
 Parameters:
 
     stormTracks : Dictionary
-        A dictionary of track IDs each containing associated storm cells with Lat, Lon, X, Y, and    
-        datetime params {'ID':{['x', 'y', 'lat', 'lon', 'times', 'track']}}
+        A dictionary of track IDs each containing associated storm cells with Lat, Lon, X,
+        Y, and datetime params {'ID':{['x', 'y', 'lat', 'lon', 'times', 'track']}}
 
 Returns:
 
