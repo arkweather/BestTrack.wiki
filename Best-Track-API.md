@@ -78,3 +78,9 @@ Parameters:
     outType : Bool
         Will produce a file for every timestep if set to True.  See Running
         Best Track for more info.
+
+Example:
+
+    bt = btengine(stormCells, mainIters, breakIters, bufferDist, bufferTime, joinTime,
+	           joinDist, minCells, dates, startTime, endTime, mapResults, bigData, 
+        	   output, fType, outDir, outType)
