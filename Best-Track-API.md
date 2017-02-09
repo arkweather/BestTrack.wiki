@@ -14,51 +14,67 @@ Parameters:
 
     stormCells : Dictionary
         Full dictionary of all stormCells in the dataset
+
     mainIters : int
-	Default 5
-	The number of times the whole process is run on the data
+        Default 5
+        The number of times the whole process is run on the data
+
     breakIters : int
-	Default 3
-	The number of times the breakup process is run per main iteration
+        Default 3
+        The number of times the breakup process is run per main iteration
+
     bufferDist : int
-	Default 10 (km) 
-	The distance threshold to use when associated cells with a track
+        Default 10 (km) 
+        The distance threshold to use when associated cells with a track
+
     bufferTime : int
-	Default 11 (minutes)
-	The time threshold to use when associated cells with a track
+        Default 11 (minutes)
+        The time threshold to use when associated cells with a track
+
     joinTime : int
-	Default 16 (minutes)
-	The time threshold to use when joining two tracks
+        Default 16 (minutes)
+        The time threshold to use when joining two tracks
+
     joinDist : int
-	Default 50 (km)
-	The distance threshold to use when joining two tracks
+        Default 50 (km)
+        The distance threshold to use when joining two tracks
+
     minCells : int
-	Default 3
-	The minimum number of cells required to be in a single track
+        Default 3
+        The minimum number of cells required to be in a single track
+
     dates : List
-	List containing all dates (datetime objects) to be processed.
-	If not bigData, this can be left at the default value of [0]
+        List containing all dates (datetime objects) to be processed.
+        If not bigData, this can be left at the default value of [0]
+
     startTime : datetime
-	datetime object with the start of the processed time range
-	Only required if not in bigData mode
+        datetime object with the start of the processed time range
+        Only required if not in bigData mode
+
     endTime : datetime
-	datetime object with the end of the processed time range
-	Only required if not in bigData mode
+        datetime object with the end of the processed time range
+        Only required if not in bigData mode
+
     mapResults : Bool
-	Set True to plot the results of the BestTrack calculations.
-	Requires user interaction!
+        Set True to plot the results of the BestTrack calculations.
+        Requires user interaction!
+
     bigData : Bool
-	Set True if handling very large datasets.  Recommended if more than
+        Set True if handling very large datasets.  Recommended if more than
         50,000 cells are being processed at once.  See Running Best Track for 
         more info.
+
     output : Bool
-	Set True to generate output files as specified in Running Best Track
+        Set True to generate output files as specified in Running Best Track
+
     fType : String
-	The type of the input data: segmotion (.xml),
-	probsevere (.ascii), or ryan (.data).  See Running Best Track for 
-	more details
+        The type of the input data: segmotion (.xml),
+        probsevere (.ascii), or ryan (.data).  See Running Best Track for 
+        more details
+
     outDir : String
-	Filepath where the files will be saved
+        Filepath where the files will be saved
+
     outType : Bool
-	Will produce a file for every timestep if set to True.  See Running
-	Best Track for more info.
+        Will produce a file for every timestep if set to True.  See Running
+        Best Track for more info.
