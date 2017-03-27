@@ -26,10 +26,10 @@ Alternatively, you can download the source code from GitHub.  Navigate via termi
 
 Ensure you have all required third-party libraries installed prior to first use.
 
-###Usage
+### Usage
 Best Track can be run as a stand-alone script or imported into an existing Python project.  Detailed information on the stand-alone script can be found in the wiki section [Running Best Track](https://github.com/arkweather/BestTrack/wiki/Running-Best-Track/).  Information about using Best Track in your Python project is presented in the wiki section [Best Track API](https://github.com/arkweather/BestTrack/wiki/Best-Track-API/).
 
-###License
+### License
 Copyright (c) 2016, David Harrison. All rights reserved.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
